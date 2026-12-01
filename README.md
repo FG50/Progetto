@@ -1,35 +1,144 @@
-# Bandes
+<p align="center">
+  <img src="docs/immagini/banner.png" alt="Bandes: tutti i bandi aperti per la tua impresa, in una pagina" width="100%">
+</p>
 
-Tutti i bandi aperti per le imprese italiane, in una pagina.
-Scegli regione, dimensione e cosa vuoi finanziare: la lista si stringe sui bandi che puoi chiedere.
-Se vuoi, l'AI legge i primi 20 e ti dice quali fanno davvero per te, con una frase sul perché, una sulla cosa da controllare e una sul fornitore a cui vuoi affidare il lavoro.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licenza-MIT-5be49b?style=flat-square&labelColor=141415" alt="Licenza MIT"></a>
+  <a href="https://www.incentivitalia.gov.it/open-data"><img src="https://img.shields.io/badge/dati-Incentivi%20Italia-5be49b?style=flat-square&labelColor=141415" alt="Dati di Incentivi Italia"></a>
+  <a href="https://workers.cloudflare.com"><img src="https://img.shields.io/badge/gira%20su-Cloudflare%20Workers-5be49b?style=flat-square&labelColor=141415&logo=cloudflare&logoColor=white" alt="Cloudflare Workers"></a>
+  <img src="https://img.shields.io/badge/React%2019-TypeScript-5be49b?style=flat-square&labelColor=141415&logo=react&logoColor=white" alt="React 19 e TypeScript">
+</p>
 
-È gratuito e open source: puoi usarlo, modificarlo e pubblicarlo sul tuo account Cloudflare in pochi minuti.
+<p align="center">
+  <b>Tutti i bandi aperti per le imprese italiane, in una pagina.</b><br>
+  Scegli regione, dimensione e cosa vuoi finanziare: la lista si stringe sui bandi che puoi chiedere davvero.<br>
+  Gratis, open source, tuo in pochi minuti.
+</p>
 
-Fatto da [Martes AI](https://martes-ai.com).
+<p align="center">
+  <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/Martes-AI/bandes"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a>
+</p>
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Martes-AI/bandes)
+<p align="center">
+  <img src="docs/immagini/demo.gif" alt="Bandes in azione: partita IVA, filtri, lista e scheda del bando" width="100%">
+</p>
 
-## Cosa fa
+---
 
-- **Catalogo completo.** Ogni notte il Worker scarica l'open data di [Incentivi Italia](https://www.incentivitalia.gov.it/open-data) (il portale del MIMIT con i bandi di ministeri, regioni e Camere di Commercio) e tiene solo i bandi aperti.
-- **Filtri immediati.** Regione, dimensione, tipo di impresa, settore, cosa vuoi finanziare, solo fondo perduto. Tutto gira nel browser, senza server.
-- **Mappa d'Italia.** Ogni regione si accende in base a quanti bandi regionali ha. Si tocca una regione per filtrare.
-- **Partita IVA.** Scrivi la tua partita IVA: Bandes la verifica sul registro europeo [VIES](https://ec.europa.eu/taxation_customs/vies/), trova ragione sociale e sede e imposta da solo la regione.
-- **Il fornitore.** Indica a chi vuoi affidare il lavoro, per partita IVA o per nome: Bandes cerca l'azienda sul web, verifica la partita IVA su VIES e ti mostra sede e sito da scegliere. L'AI controlla le regole del bando su chi può fare da fornitore (elenchi, accreditamenti, legami con l'impresa).
-- **Valutazione con l'AI (facoltativa).** Racconti in due righe cosa fa la tua azienda. Il modello legge i primi 20 bandi e per ognuno dice "fa per te", "da verificare" o "non fa per te".
-- **Scheda di ogni bando.** Cos'è, a chi si rivolge, cosa prevede, importi, scadenza, link al bando ufficiale.
+## 👋 Perché esiste
 
-## Come è fatto
+In Italia ogni giorno ci sono centinaia di bandi aperti: ministeri, regioni, Camere di Commercio.
+Il catalogo pubblico ne conta più di seimila, tra aperti e chiusi.
+Trovare quelli giusti per la tua azienda vuol dire passare ore tra siti diversi, PDF e requisiti scritti in burocratese.
+
+Bandes fa quel lavoro per te.
+Scrivi la partita IVA, dici cosa vuoi finanziare, e in un secondo vedi solo i bandi che fanno al caso tuo.
+Se vuoi, l'AI li legge uno per uno e ti dice quali puoi chiedere e perché.
+
+## ✨ Come si usa, in tre passi
+
+### 1. Scrivi la tua partita IVA
+
+Bandes la controlla sul registro europeo VIES, trova ragione sociale e sede e imposta da solo la regione.
+La mappa si accende sulla tua regione e i numeri si aggiornano subito.
+
+<img src="docs/immagini/filtri.png" alt="Partita IVA verificata, regione impostata e filtri attivi" width="100%">
+
+### 2. Scegli cosa vuoi finanziare
+
+Digitale e AI, software, formazione, macchinari, assunzioni, energia, export e altro.
+Accanto a ogni voce vedi quanti bandi restano, prima ancora di cliccare.
+La lista si ordina per pertinenza, scadenza o importo, e i bandi che chiudono entro 30 giorni hanno il loro timbro.
+
+<img src="docs/immagini/lista.png" alt="La lista dei bandi filtrati con contributo e scadenza" width="100%">
+
+### 3. Apri il bando e chiedi all'AI
+
+Ogni scheda dice cos'è, a chi si rivolge, cosa prevede, quanto dà, quando scade, con il link al bando ufficiale.
+
+<img src="docs/immagini/scheda.png" alt="La scheda di un bando con contributo, spesa ammessa, scadenza e dotazione" width="100%">
+
+Racconti in due righe cosa fa la tua azienda e, se vuoi, a chi affideresti il lavoro.
+L'AI legge i primi 20 bandi della lista e per ognuno ti dice **fa per te**, **da verificare** o **non fa per te**, con una frase sul perché e una sulla cosa da controllare.
+Controlla anche le regole del bando su chi può fare da fornitore: elenchi, accreditamenti, legami con l'impresa.
+
+<img src="docs/immagini/ai.png" alt="Il pannello per la valutazione con l'AI, con descrizione dell'azienda e fornitore" width="100%">
+
+## 🧭 Cosa trovi dentro
+
+| | |
+|---|---|
+| 📚 **Catalogo completo** | Ogni notte scarica l'open data di [Incentivi Italia](https://www.incentivitalia.gov.it/open-data), il portale del MIMIT, e tiene solo i bandi aperti |
+| ⚡ **Filtri istantanei** | Regione, dimensione, tipo di impresa, settore, cosa vuoi finanziare, solo fondo perduto. Tutto gira nel browser |
+| 🗺️ **Mappa d'Italia** | Ogni regione si accende in base a quanti bandi ha. Tocchi una regione e la lista si filtra |
+| 🪪 **Partita IVA** | Verificata su [VIES](https://ec.europa.eu/taxation_customs/vies/), con ragione sociale e sede |
+| 🤝 **Il fornitore** | Lo cerchi per partita IVA o per nome: Bandes lo trova sul web e verifica la partita IVA su VIES |
+| 🤖 **AI facoltativa** | Un giudizio sui primi 20 bandi, con il perché. Senza chiave AI l'app funziona lo stesso |
+| 🔒 **Niente account** | Nessun login e nessun database di utenti: profilo e filtri restano nel tuo browser. La descrizione dell'azienda va solo al modello AI, e solo se lo usi |
+
+## 🚀 Mettilo online in 5 minuti
+
+Il modo più semplice è il pulsante qui sotto: Cloudflare copia il progetto sul tuo account e lo pubblica.
+Il piano gratuito di Cloudflare Workers basta.
+
+<a href="https://deploy.workers.cloudflare.com/?url=https://github.com/Martes-AI/bandes"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a>
+
+Oppure a mano, dal terminale:
+
+```bash
+npx wrangler login
+npm run deploy
+npx wrangler secret put OPENROUTER_API_KEY   # facoltativo, per l'AI
+```
+
+### Quanto costa
+
+- **L'app:** zero, sul piano gratuito di Cloudflare.
+- **L'AI:** la paga chi pubblica l'app. Con il modello predefinito (`deepseek/deepseek-v4.1-flash`) una valutazione di 20 bandi costa circa un centesimo, una ricerca del fornitore per nome meno di un centesimo.
+- **Protezioni già incluse:** ogni indirizzo IP può chiedere al massimo 5 valutazioni e 20 ricerche al minuto, e le domande uguali escono dalla cache senza pagare.
+
+Metti comunque un tetto di spesa alla chiave su [OpenRouter](https://openrouter.ai/keys).
+Il modello si cambia nella variabile `MODELLO` di `wrangler.jsonc`.
+
+### Renderlo privato
+
+Se pubblichi l'app solo per il tuo team, proteggi l'indirizzo con [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-apps/): chi non è autorizzato non vede la pagina e non consuma la tua chiave AI.
+La demo di Martes AI è protetta così.
+
+## 💻 Provarlo sul tuo computer
+
+Serve Node.js 20 o più recente.
+
+```bash
+git clone https://github.com/Martes-AI/bandes
+cd bandes
+npm install
+npm run catalogo   # scarica i bandi aperti di oggi
+npm run dev        # apre l'app su http://localhost:5173
+```
+
+Per la valutazione con l'AI copia `.dev.vars.example` in `.dev.vars` e mettici la tua chiave [OpenRouter](https://openrouter.ai/keys).
+
+## 🎨 Personalizzarlo
+
+Nome, link al codice, autore, invito finale e fornitore preimpostato stanno tutti in un file: `src/config.ts`.
+Le voci di "Cosa vuoi finanziare" sono in `src/lib/filtri.ts`: ognuna è una regola sui campi del catalogo, facile da aggiungere o cambiare.
+
+## 🛠️ Come è fatto
+
+<details>
+<summary><b>Struttura del codice e API</b> (per chi vuole metterci le mani)</summary>
+
+<br>
 
 ```
 public/catalogo.json     i bandi aperti al momento del deploy (circa 330 KB compressi)
 src/                     l'app React: filtri, mappa, lista, scheda
 src/lib/filtri.ts        le regole dei filtri e dell'ordinamento
+src/lib/piva.ts          controllo della partita IVA e sede dal registro VIES
 src/data/mappa.json      l'Italia a puntini (generata una volta da scripts/mappa.mjs)
 worker/                  il Cloudflare Worker: app, API e aggiornamento notturno del catalogo
 worker/catalogo.ts       legge a flusso i 28 MB di Incentivi Italia e salva i bandi aperti in KV
-src/lib/piva.ts          controllo della partita IVA e sede dal registro VIES
 scripts/catalogo.mjs     lo stesso aggiornamento dal tuo computer, per il catalogo incluso nel deploy
 ```
 
@@ -45,39 +154,13 @@ Le API del Worker:
 Il filtro è in due passi.
 Prima le regole sui campi del catalogo (regione, dimensione, settore, spese ammesse), istantanee e gratis.
 Poi, solo se lo chiedi, un modello linguistico legge il testo dei primi 20 bandi.
-Senza chiave AI l'app funziona lo stesso, con i soli filtri e la ricerca per partita IVA.
 
-## Provarlo sul tuo computer
+</details>
 
-Serve Node.js 20 o più recente.
+<details>
+<summary><b>Aggiornamento del catalogo</b></summary>
 
-```bash
-git clone https://github.com/Martes-AI/bandes
-cd bandes
-npm install
-npm run catalogo   # scarica i bandi aperti di oggi
-npm run dev        # apre l'app su http://localhost:5173
-```
-
-Per la valutazione con l'AI copia `.dev.vars.example` in `.dev.vars` e mettici la tua chiave [OpenRouter](https://openrouter.ai/keys).
-
-## Pubblicarlo su Cloudflare
-
-Con il pulsante "Deploy to Cloudflare" qui sopra, oppure a mano:
-
-```bash
-npx wrangler login
-npm run deploy
-npx wrangler secret put OPENROUTER_API_KEY   # facoltativo, per l'AI
-```
-
-Il piano gratuito di Cloudflare Workers basta.
-L'AI la paga chi pubblica l'app: con il modello predefinito (`deepseek/deepseek-v4.1-flash`) una valutazione di 20 bandi costa circa un centesimo, una ricerca del fornitore per nome meno di un centesimo.
-Ogni indirizzo IP può chiedere al massimo 5 valutazioni e 20 ricerche al minuto, e le domande uguali escono dalla cache senza pagare.
-Metti comunque un tetto di spesa alla chiave su OpenRouter.
-Il modello si cambia nella variabile `MODELLO` di `wrangler.jsonc`.
-
-### Aggiornamento del catalogo
+<br>
 
 Ogni giorno alle 5:15 UTC il cron del Worker scarica il catalogo di Incentivi Italia e lo salva nel KV `CATALOGO`, che wrangler crea da solo al primo deploy.
 Se il download fallisce resta il catalogo del giorno prima, e se il KV è vuoto l'app usa quello incluso nel deploy.
@@ -90,27 +173,32 @@ In quel caso aggiorna il catalogo dal tuo computer e ripubblica:
 npm run catalogo && npm run deploy
 ```
 
-### Renderlo privato
+</details>
 
-Se pubblichi l'app solo per il tuo team, proteggi l'indirizzo con [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-apps/): chi non è autorizzato non vede la pagina e non consuma la tua chiave AI.
-La demo di Martes AI è protetta così.
-
-## Personalizzarlo
-
-Nome, link al codice, autore, invito finale e fornitore preimpostato stanno in `src/config.ts`.
-Le voci di "Cosa vuoi finanziare" sono in `src/lib/filtri.ts`: ognuna è una regola sui campi del catalogo.
-
-## Limiti da sapere
+## ⚠️ Limiti da sapere
 
 - I dati sono quelli del catalogo pubblico, che a volte è in ritardo o incompleto: un bando chiuso può risultare ancora aperto per qualche giorno, e alcuni bandi delle Camere di Commercio mancano.
 - I bandi "a sportello" senza data di chiusura aperti prima del 2025 vengono esclusi, perché quasi sempre i fondi sono finiti.
 - La ricerca del fornitore per nome passa dal web: i risultati con la spunta hanno la partita IVA verificata su VIES, gli altri no.
 - L'AI legge solo la scheda del catalogo, non il PDF del bando. Il suo giudizio è un primo filtro, non un parere: requisiti e scadenze vanno sempre controllati sul bando ufficiale.
 
-## Crediti e licenze
+## 🙌 Contribuire
+
+Hai trovato un bando che manca, un filtro che sbaglia o un'idea per migliorarlo?
+Apri una [issue](https://github.com/Martes-AI/bandes/issues) o una pull request: ogni aiuto è benvenuto.
+E se Bandes ti è utile, lascia una ⭐ al progetto: ci aiuta a farlo conoscere.
+
+## 📜 Crediti e licenze
 
 - Codice: licenza [MIT](LICENSE), © Martes AI.
-- Registro delle partite IVA: [VIES](https://ec.europa.eu/taxation_customs/vies/) della Commissione europea.
 - Dati dei bandi: [Incentivi Italia](https://www.incentivitalia.gov.it), licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Registro delle partite IVA: [VIES](https://ec.europa.eu/taxation_customs/vies/) della Commissione europea.
 - Confini delle regioni: [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy) su dati ISTAT, licenza CC BY 4.0.
 - Interfaccia disegnata con il metodo [unslop](https://github.com/heydamir/unslop) di Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), licenza CC BY 4.0.
+
+---
+
+<p align="center">
+  Fatto con cura in Italia da <a href="https://martes-ai.com"><b>Martes AI</b></a><br>
+  <sub>Vuoi usare un bando per un progetto di AI o per formare il tuo team? <a href="https://martes-ai.com">Parliamone</a>.</sub>
+</p>
