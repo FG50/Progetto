@@ -66,7 +66,7 @@ Controlla anche le regole del bando su chi può fare da fornitore: elenchi, accr
 
 ## 🧭 Cosa trovi dentro
 
-| | |
+| Funzione | Cosa fa |
 |---|---|
 | 📚 **Catalogo completo** | Ogni notte scarica l'open data di [Incentivi Italia](https://www.incentivitalia.gov.it/open-data), il portale del MIMIT, e tiene solo i bandi aperti |
 | ⚡ **Filtri istantanei** | Regione, dimensione, tipo di impresa, settore, cosa vuoi finanziare, solo fondo perduto. Tutto gira nel browser |
