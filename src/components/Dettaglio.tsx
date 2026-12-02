@@ -3,7 +3,8 @@ import { ArrowUpRight, X } from "lucide-react";
 import { CONFIG } from "../config";
 import { FONDO_PERDUTO, OBIETTIVI } from "../lib/filtri";
 import { importo, regioneBreve } from "../lib/formato";
-import type { Bando, Valutazione } from "../lib/tipi";
+import type { Bando, Impresa, Valutazione } from "../lib/tipi";
+import { ModuloContatto } from "./Contatto";
 import { Scadenza } from "./Lista";
 import { TESTO_ESITO, TONO_ESITO, Timbro } from "./Timbro";
 
@@ -12,6 +13,9 @@ interface Props {
   valutazione?: Valutazione;
   oggi: string;
   chiudi: () => void;
+  azienda: Impresa | null;
+  /** Il server accetta contatti: il riquadro "Vuoi aiuto" si vede solo così */
+  contatti: boolean;
 }
 
 const PER_INVITO = new Set(["digitale", "servizi", "formazione"]);
@@ -26,7 +30,7 @@ function Sezione({ titolo, testo }: { titolo: string; testo: string }) {
   );
 }
 
-export function Dettaglio({ bando, valutazione, oggi, chiudi }: Props) {
+export function Dettaglio({ bando, valutazione, oggi, chiudi, azienda, contatti }: Props) {
   const pannello = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -128,6 +132,22 @@ export function Dettaglio({ bando, valutazione, oggi, chiudi }: Props) {
             I dati vengono dal catalogo pubblico di Incentivi Italia. Controlla sempre requisiti e scadenze sul bando
             ufficiale prima di fare domanda.
           </p>
+
+          {contatti && CONFIG.aiuto && (
+            <aside className="aiuto" aria-labelledby="titolo-aiuto">
+              <h3 id="titolo-aiuto">{CONFIG.aiuto.titolo}</h3>
+              <p className="secondario">{CONFIG.aiuto.testo}</p>
+              <ModuloContatto
+                key={bando.id}
+                tipo="aiuto"
+                bandoId={bando.id}
+                azienda={azienda}
+                azione="Chiedi aiuto"
+                completo
+                grazie="Richiesta inviata. Ti scriviamo all'email che hai lasciato"
+              />
+            </aside>
+          )}
 
           {invito && (
             <aside className="invito">

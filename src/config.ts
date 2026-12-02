@@ -29,4 +29,27 @@ export const CONFIG = {
     },
     cosa: "Progetti di AI su misura, automazione dei processi e formazione del team sull'AI",
   } as { impresa: Impresa; cosa: string } | null,
+  /**
+   * Chi tratta i dati di chi usa l'app: compare nell'informativa privacy (/#privacy).
+   * Chi pubblica l'app mette qui i suoi dati. Se manca l'email, l'informativa rimanda al sito dell'autore.
+   */
+  titolare: {
+    nome: "Martes AI",
+    piva: "18331241002",
+    sede: "Roma",
+    email: null as string | null,
+  },
+  /**
+   * Il riquadro "Vuoi aiuto con questo bando?" nella scheda di ogni bando.
+   * Le richieste arrivano nel KV CONTATTI e, se c'è, al webhook (vedi README). Mettilo a null per toglierlo.
+   */
+  aiuto: {
+    titolo: "Vuoi aiuto con questo bando?",
+    testo: "Lasciaci un contatto: ti diciamo se puoi chiederlo e come preparare la domanda.",
+  } as { titolo: string; testo: string } | null,
+  /** L'iscrizione agli avvisi sui nuovi bandi, sopra la lista. Mettilo a null per toglierla. */
+  avvisi: {
+    titolo: "Avvisami sui nuovi bandi per me",
+    testo: "Ti scriviamo quando esce un bando che corrisponde ai filtri che hai scelto. Ti cancelli quando vuoi.",
+  } as { titolo: string; testo: string } | null,
 };

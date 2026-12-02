@@ -3,10 +3,12 @@ import { LayoutGrid, SlidersHorizontal, X } from "lucide-react";
 import { Barra } from "./components/Barra";
 import { CONFIG } from "./config";
 import { ChiediAi, type StatoAi } from "./components/ChiediAi";
+import { ModuloContatto } from "./components/Contatto";
 import { Dettaglio } from "./components/Dettaglio";
 import { Lista } from "./components/Lista";
 import { Logo } from "./components/Logo";
 import { Mappa } from "./components/Mappa";
+import { Privacy } from "./components/Privacy";
 import mappa from "./data/mappa.json";
 import {
   FONDO_PERDUTO,
@@ -68,6 +70,8 @@ export function App() {
   const [aperto, setAperto] = useState<string | null>(null);
   const [filtriAperti, setFiltriAperti] = useState(false);
   const [aiDisponibile, setAiDisponibile] = useState<boolean | null>(null);
+  const [contatti, setContatti] = useState(false);
+  const [privacy, setPrivacy] = useState(() => location.hash === "#privacy");
   const [descrizione, setDescrizione] = useState(() => salvato("descrizione", ""));
   const [statoAi, setStatoAi] = useState<StatoAi>({ fase: "pronta" });
   const [valutazioni, setValutazioni] = useState<Record<string, Valutazione>>({});
@@ -82,8 +86,22 @@ export function App() {
       .catch(() => setErroreCatalogo(true));
     fetch("/api/stato")
       .then((r) => r.json())
-      .then((s: { ai: boolean }) => setAiDisponibile(s.ai))
+      .then((s: { ai: boolean; contatti?: boolean }) => {
+        setAiDisponibile(s.ai);
+        setContatti(Boolean(s.contatti));
+      })
       .catch(() => setAiDisponibile(false));
+  }, []);
+
+  // L'informativa privacy si apre da /#privacy, anche da un link in un'altra scheda.
+  useEffect(() => {
+    const segui = () => setPrivacy(location.hash === "#privacy");
+    window.addEventListener("hashchange", segui);
+    return () => window.removeEventListener("hashchange", segui);
+  }, []);
+  const chiudiPrivacy = useCallback(() => {
+    history.replaceState(null, "", location.pathname + location.search);
+    setPrivacy(false);
   }, []);
 
   useEffect(() => {
@@ -296,6 +314,22 @@ export function App() {
               valuta={valuta}
             />
 
+            {contatti && CONFIG.avvisi && (
+              <section className="scheda avvisi" aria-labelledby="titolo-avvisi">
+                <div className="avvisi-testo">
+                  <h2 id="titolo-avvisi">{CONFIG.avvisi.titolo}</h2>
+                  <p className="secondario">{CONFIG.avvisi.testo}</p>
+                </div>
+                <ModuloContatto
+                  tipo="avvisi"
+                  profilo={profilo}
+                  azienda={azienda}
+                  azione="Avvisami"
+                  grazie="Fatto. Ti scriviamo quando esce un bando per te"
+                />
+              </section>
+            )}
+
             <Lista
               bandi={ordinati.slice(0, mostrati)}
               totale={ordinati.length}
@@ -317,7 +351,11 @@ export function App() {
         valutazione={aperto ? valutazioni[aperto] : undefined}
         oggi={oggi}
         chiudi={chiudiDettaglio}
+        azienda={azienda}
+        contatti={contatti}
       />
+
+      {privacy && <Privacy chiudi={chiudiPrivacy} />}
     </div>
   );
 }
