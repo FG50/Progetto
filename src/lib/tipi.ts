@@ -99,3 +99,30 @@ export interface RichiestaValutazione {
 
 export const MAX_BANDI_DA_VALUTARE = 20;
 export const MAX_DESCRIZIONE = 1200;
+
+// ---------- Contatti ----------
+
+/** "aiuto": chiede aiuto su un bando. "avvisi": vuole sapere dei nuovi bandi per il suo profilo. */
+export type TipoContatto = "aiuto" | "avvisi";
+
+/** Quello che arriva al Worker da un modulo di contatto, già controllato campo per campo. */
+export interface RichiestaContatto {
+  tipo: TipoContatto;
+  email: string;
+  /** Nome, cognome o azienda: facoltativo */
+  nome: string;
+  telefono: string;
+  messaggio: string;
+  /** Solo per "aiuto": il bando su cui si chiede aiuto */
+  bandoId: string | null;
+  /** L'azienda trovata con la partita IVA, se l'utente l'ha inserita */
+  azienda: { piva: string; nome: string } | null;
+  /** Solo per "avvisi": i filtri scelti, per sapere quali bandi segnalare */
+  profilo: Omit<Profilo, "cerca"> | null;
+}
+
+/** Data dell'informativa privacy: chi lascia un contatto accetta questa versione. */
+export const VERSIONE_PRIVACY = "2026-12-02";
+/** Dopo quanti mesi i contatti si cancellano da soli. */
+export const MESI_CONSERVAZIONE = 24;
+export const MAX_MESSAGGIO = 1000;

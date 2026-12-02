@@ -216,6 +216,8 @@ export function Barra(props: Props) {
           <a href={CONFIG.autore.url} target="_blank" rel="noreferrer">
             {CONFIG.autore.nome}
           </a>
+          {" · "}
+          <a href="#privacy">Privacy</a>
         </p>
       </footer>
     </aside>

@@ -15,10 +15,13 @@
   // Al massimo 5 valutazioni al minuto per indirizzo IP: la chiave OpenRouter la paga chi pubblica l'app.
   "ratelimits": [
     { "name": "LIMITE_AI", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
-    { "name": "LIMITE_PIVA", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } }
+    { "name": "LIMITE_PIVA", "namespace_id": "1002", "simple": { "limit": 20, "period": 60 } },
+    // Al massimo 3 contatti al minuto per indirizzo IP: basta a una persona, frena lo spam.
+    { "name": "LIMITE_CONTATTI", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } }
   ],
-  // Il catalogo aggiornato ogni notte. Senza id, wrangler crea il namespace da solo al primo deploy.
-  "kv_namespaces": [{ "binding": "CATALOGO" }],
+  // CATALOGO: il catalogo aggiornato ogni notte. CONTATTI: richieste di aiuto e iscrizioni agli avvisi.
+  // Senza id, wrangler crea i namespace da solo al primo deploy.
+  "kv_namespaces": [{ "binding": "CATALOGO" }, { "binding": "CONTATTI" }],
   // Ogni giorno alle 5:15 UTC scarica Incentivi Italia e aggiorna il catalogo in KV.
   "triggers": { "crons": ["15 5 * * *"] },
   "observability": { "enabled": true }

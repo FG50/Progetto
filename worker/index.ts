@@ -13,6 +13,14 @@ import {
   type RichiestaValutazione,
 } from "../src/lib/tipi";
 import { CHIAVE_KV, scaricaCatalogo } from "./catalogo";
+import {
+  SECONDI_CONSERVAZIONE,
+  chiaveContatto,
+  contattoDaSalvare,
+  leggiContatto,
+  riassunto,
+  webhookValido,
+} from "./contatti";
 import { SCHEMA, costruisciPrompt, pulisciEsiti } from "./valuta";
 
 interface Env {
@@ -21,11 +29,21 @@ interface Env {
   CATALOGO?: KVNamespace;
   LIMITE_AI?: RateLimit;
   LIMITE_PIVA?: RateLimit;
+  LIMITE_CONTATTI?: RateLimit;
+  /** Le richieste di aiuto e le iscrizioni agli avvisi. */
+  CONTATTI?: KVNamespace;
+  /** Facoltativo: ogni nuovo contatto arriva anche qui (Slack, Discord, Make, Zapier…). */
+  WEBHOOK_CONTATTI?: string;
   OPENROUTER_API_KEY?: string;
   MODELLO: string;
 }
 
 const OPENROUTER = "https://openrouter.ai/api/v1/chat/completions";
+/**
+ * Solo provider che supportano lo schema della risposta e che non conservano i dati
+ * né li usano per addestrare i modelli: lo dice l'informativa privacy.
+ */
+const PROVIDER = { require_parameters: true, data_collection: "deny" } as const;
 const VIES = "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/";
 const SOGGETTI = ["impresa", "startup", "professionista", "nonprofit", "da-costituire"];
 
@@ -179,7 +197,7 @@ async function cercaSulWeb(env: Env, domanda: string): Promise<{ nome: string; p
         },
       ],
       response_format: { type: "json_schema", json_schema: { name: "imprese", strict: true, schema: SCHEMA_IMPRESE } },
-      provider: { require_parameters: true },
+      provider: PROVIDER,
     }),
     signal: AbortSignal.timeout(30_000),
   });
@@ -344,7 +362,7 @@ async function valuta(request: Request, env: Env, ctx: ExecutionContext): Promis
         model: env.MODELLO,
         messages: [{ role: "user", content: prompt }],
         response_format: { type: "json_schema", json_schema: { name: "esiti", strict: true, schema: SCHEMA } },
-        provider: { require_parameters: true },
+        provider: PROVIDER,
         // Il giudizio è semplice: il ragionamento lungo allunga l'attesa senza migliorare l'esito.
         reasoning: { enabled: false },
         temperature: 0.2,
@@ -378,6 +396,60 @@ async function valuta(request: Request, env: Env, ctx: ExecutionContext): Promis
   return finale;
 }
 
+// ---------- Contatti: richieste di aiuto e iscrizioni agli avvisi ----------
+
+const contattiAttivi = (env: Env) => Boolean(env.CONTATTI || webhookValido(env.WEBHOOK_CONTATTI));
+
+async function contatto(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  if (!contattiAttivi(env)) return json({ errore: "contatti-non-attivi" }, 503);
+  if (env.LIMITE_CONTATTI) {
+    const { success } = await env.LIMITE_CONTATTI.limit({ key: request.headers.get("cf-connecting-ip") ?? "?" });
+    if (!success) return json({ errore: "troppe-richieste" }, 429);
+  }
+  let corpo: unknown;
+  try {
+    corpo = await request.json();
+  } catch {
+    return json({ errore: "richiesta-non-valida" }, 400);
+  }
+  // Il campo "sito" è nascosto alle persone: se è pieno l'ha compilato un bot. Gli si dice di sì e non si salva niente.
+  if (corpo && typeof corpo === "object" && (corpo as Record<string, unknown>).sito) return json({ ok: true });
+  const richiesta = leggiContatto(corpo);
+  if (!richiesta) return json({ errore: "richiesta-non-valida" }, 400);
+
+  const url = new URL(request.url);
+  let bando: { id: string; titolo: string } | null = null;
+  if (richiesta.bandoId) {
+    const trovato = (await bandiPerId(env, url)).get(richiesta.bandoId);
+    if (!trovato) return json({ errore: "bando-non-trovato" }, 400);
+    bando = { id: trovato.id, titolo: trovato.titolo };
+  }
+
+  const salvato = contattoDaSalvare(richiesta, bando, url.origin);
+  if (env.CONTATTI) {
+    await env.CONTATTI.put(chiaveContatto(salvato), JSON.stringify(salvato), {
+      expirationTtl: SECONDI_CONSERVAZIONE,
+      metadata: { email: salvato.email, bando: bando?.id ?? null },
+    });
+  }
+  const webhook = webhookValido(env.WEBHOOK_CONTATTI);
+  if (webhook) {
+    const testo = riassunto(salvato);
+    ctx.waitUntil(
+      fetch(webhook, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        // "text" lo legge Slack, "content" Discord; Make e Zapier usano "contatto".
+        body: JSON.stringify({ text: testo, content: testo.slice(0, 2000), contatto: salvato }),
+        signal: AbortSignal.timeout(10_000),
+      })
+        .then((r) => r.ok || console.error("webhook contatti", r.status))
+        .catch((e) => console.error("webhook contatti", e)),
+    );
+  }
+  return json({ ok: true });
+}
+
 // ---------- Instradamento ----------
 
 export default {
@@ -394,7 +466,7 @@ async function instrada(request: Request, env: Env, ctx: ExecutionContext): Prom
   const url = new URL(request.url);
   try {
     if (url.pathname === "/api/stato" && request.method === "GET") {
-      return json({ ai: Boolean(env.OPENROUTER_API_KEY), modello: env.MODELLO });
+      return json({ ai: Boolean(env.OPENROUTER_API_KEY), modello: env.MODELLO, contatti: contattiAttivi(env) });
     }
     if (url.pathname === "/api/catalogo" && request.method === "GET") {
       return new Response(await testoCatalogo(env, url), {
@@ -404,6 +476,7 @@ async function instrada(request: Request, env: Env, ctx: ExecutionContext): Prom
     if (url.pathname === "/api/impresa" && request.method === "GET") return await impresa(request, env);
     if (url.pathname === "/api/cerca-impresa" && request.method === "GET") return await cercaImpresaPerNome(request, env);
     if (url.pathname === "/api/valuta" && request.method === "POST") return await valuta(request, env, ctx);
+    if (url.pathname === "/api/contatto" && request.method === "POST") return await contatto(request, env, ctx);
   } catch (e) {
     console.error(url.pathname, e);
     return json({ errore: "errore-interno" }, 500);

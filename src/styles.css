@@ -1176,6 +1176,132 @@ a.sito:hover {
   color: var(--verde-testo);
 }
 
+/* Contatti: avvisi sopra la lista, "Vuoi aiuto" nella scheda del bando */
+.avvisi {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 32px;
+  padding: 24px;
+}
+.avvisi-testo {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.avvisi-testo h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.avvisi-testo p {
+  max-width: 28rem;
+}
+.aiuto {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--scheda);
+  border: 1px solid var(--linea);
+}
+.aiuto h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+.aiuto .contatto {
+  margin-top: 8px;
+}
+.contatto {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.contatto .campo {
+  margin: 0;
+}
+.contatto-campi {
+  display: grid;
+  gap: 12px;
+}
+.contatto.completo .contatto-campi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contatto.completo .contatto-campi > :first-child {
+  grid-column: 1 / -1;
+}
+.contatto textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 72px;
+  padding: 10px 12px;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  line-height: 20px;
+  outline: none;
+  transition: border-color 160ms var(--curva);
+}
+.contatto textarea:focus {
+  border-color: var(--linea-forte);
+}
+.contatto textarea::placeholder {
+  color: var(--testo-3);
+}
+.contatto .campo-nota {
+  margin: 0 4px;
+}
+.consenso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--testo-2);
+}
+.consenso input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--verde);
+}
+.consenso a {
+  color: var(--testo);
+  text-decoration: underline;
+  text-decoration-color: var(--linea-forte);
+  text-underline-offset: 3px;
+}
+.contatto-piede {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.contatto-piede .errore {
+  margin-right: auto;
+  color: var(--rosso);
+}
+.contatto-fatto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--verde-testo);
+}
+/* Il campo per i bot: fuori dallo schermo, non display:none (alcuni bot lo saltano). */
+.trappola {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.privacy a {
+  color: var(--testo);
+  text-decoration: underline;
+  text-decoration-color: var(--linea-forte);
+  text-underline-offset: 3px;
+}
+
 /* ---------- Schermi stretti ---------- */
 
 @media (max-width: 1180px) {
@@ -1186,7 +1312,8 @@ a.sito:hover {
     grid-template-rows: none;
     grid-template-columns: repeat(3, 1fr);
   }
-  .chiedi {
+  .chiedi,
+  .avvisi {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -1252,8 +1379,16 @@ a.sito:hover {
   .mappa-tela {
     width: min(100%, 340px);
   }
-  .chiedi {
+  .chiedi,
+  .avvisi {
     padding: 20px;
+  }
+  .contatto.completo .contatto-campi {
+    grid-template-columns: 1fr;
+  }
+  .contatto-piede {
+    flex-direction: column;
+    align-items: stretch;
   }
   .chiedi-piede {
     flex-direction: column;

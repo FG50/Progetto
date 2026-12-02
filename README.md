@@ -74,7 +74,8 @@ Controlla anche le regole del bando su chi può fare da fornitore: elenchi, accr
 | 🪪 **Partita IVA** | Verificata su [VIES](https://ec.europa.eu/taxation_customs/vies/), con ragione sociale e sede |
 | 🤝 **Il fornitore** | Lo cerchi per partita IVA o per nome: Bandes lo trova sul web e verifica la partita IVA su VIES |
 | 🤖 **AI facoltativa** | Un giudizio sui primi 20 bandi, con il perché. Senza chiave AI l'app funziona lo stesso |
-| 🔒 **Niente account** | Nessun login e nessun database di utenti: profilo e filtri restano nel tuo browser. La descrizione dell'azienda va solo al modello AI, e solo se lo usi |
+| 📬 **Contatti** | Nella scheda di ogni bando "Vuoi aiuto con questo bando?", sopra la lista l'iscrizione agli avvisi. Chi pubblica l'app riceve le richieste nel KV e, se vuole, su Slack, Discord, Make o Zapier |
+| 🔒 **Niente account** | Nessun login: profilo e filtri restano nel tuo browser. La descrizione dell'azienda va solo al modello AI, e solo se lo usi. Sul server resta solo il contatto che lasci tu, con il consenso, e si cancella da solo dopo 24 mesi |
 
 ## 🚀 Mettilo online in 5 minuti
 
@@ -105,6 +106,33 @@ Il modello si cambia nella variabile `MODELLO` di `wrangler.jsonc`.
 Se pubblichi l'app solo per il tuo team, proteggi l'indirizzo con [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/applications/configure-apps/self-hosted-apps/): chi non è autorizzato non vede la pagina e non consuma la tua chiave AI.
 La demo di Martes AI è protetta così.
 
+### Ricevere i contatti
+
+Le richieste di aiuto e le iscrizioni agli avvisi finiscono nel KV `CONTATTI`, che wrangler crea da solo al primo deploy.
+Per leggerle:
+
+```bash
+npx wrangler kv key list --binding CONTATTI --remote
+npx wrangler kv key get --binding CONTATTI --remote "aiuto:2026-12-02T10:00:00.000Z:..."
+```
+
+Le chiavi `aiuto:…` sono le richieste di aiuto, una per invio; le chiavi `avvisi:<email>` sono le iscrizioni, una per email con gli ultimi filtri scelti.
+
+Per ricevere ogni contatto appena arriva, imposta un webhook https: Slack e Discord mostrano il riassunto, Make e Zapier ricevono anche tutti i campi in `contatto`.
+
+```bash
+npx wrangler secret put WEBHOOK_CONTATTI
+```
+
+Gli avvisi per ora si mandano a mano: prima del primo invio chiedi a ogni iscritto di confermare l'email.
+Se togli il KV e non metti il webhook, i moduli spariscono.
+
+### Privacy
+
+L'informativa si apre da `/#privacy` e dal piede della barra laterale.
+Chi pubblica l'app mette i suoi dati in `titolare` dentro `src/config.ts` e la fa rivedere a chi segue la sua privacy: il testo descrive come funziona l'app, ma non sostituisce un parere.
+La valutazione con l'AI passa solo da provider che, secondo OpenRouter, non conservano i dati e non li usano per addestrare i modelli (`data_collection: "deny"`).
+
 ## 💻 Provarlo sul tuo computer
 
 Serve Node.js 20 o più recente.
@@ -121,7 +149,7 @@ Per la valutazione con l'AI copia `.dev.vars.example` in `.dev.vars` e mettici l
 
 ## 🎨 Personalizzarlo
 
-Nome, link al codice, autore, invito finale e fornitore preimpostato stanno tutti in un file: `src/config.ts`.
+Nome, link al codice, autore, invito finale, fornitore preimpostato, titolare della privacy e testi dei moduli di contatto stanno tutti in un file: `src/config.ts`.
 Le voci di "Cosa vuoi finanziare" sono in `src/lib/filtri.ts`: ognuna è una regola sui campi del catalogo, facile da aggiungere o cambiare.
 
 ## 🛠️ Come è fatto
@@ -150,6 +178,7 @@ Le API del Worker:
 | `GET /api/impresa?piva=` | ragione sociale e sede dal registro VIES |
 | `GET /api/cerca-impresa?q=` | cerca un'azienda per nome o partita IVA (ricerca web + verifica VIES) |
 | `POST /api/valuta` | il giudizio dell'AI sui primi 20 bandi |
+| `POST /api/contatto` | una richiesta di aiuto su un bando o un'iscrizione agli avvisi, solo con il consenso |
 
 Il filtro è in due passi.
 Prima le regole sui campi del catalogo (regione, dimensione, settore, spese ammesse), istantanee e gratis.
